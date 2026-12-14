@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" class="dark">
-<head><link rel="manifest" href="./manifest.json">
+<head> <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f172a">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,10 +53,8 @@
       --accent-color: #f59e0b;
       --accent-rgb: 245, 158, 11;
       --accent-soft: rgba(245, 158, 11, 0.15);
-      --shadow-glow: 0 8px 30px -6px rgba(var(--accent-rgb), 0.25);
     }
 
-    /* Theme Definitions */
     [data-theme="dark"] {
       --bg-primary: #090d16;
       --bg-secondary: #0f1624;
@@ -97,9 +95,7 @@
       --border-color: rgba(213, 189, 175, 0.18);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       background-color: var(--bg-primary);
@@ -126,13 +122,8 @@
       border: 1px solid var(--border-color);
     }
 
-    .text-muted {
-      color: var(--text-secondary);
-    }
-
-    .border-theme {
-      border-color: var(--border-color);
-    }
+    .text-muted { color: var(--text-secondary); }
+    .border-theme { border-color: var(--border-color); }
 
     /* Sidebar Navigation Motion & Hover Effects */
     .nav-item {
@@ -171,18 +162,10 @@
       transform: translateX(6px);
     }
 
-    .nav-item:hover::before {
-      transform: translateY(-50%) scaleY(0.75);
-    }
+    .nav-item:hover::before { transform: translateY(-50%) scaleY(0.75); }
+    .nav-item:hover .nav-icon { color: var(--accent-color); transform: scale(1.12) rotate(-3deg); }
 
-    .nav-item:hover .nav-icon {
-      color: var(--accent-color);
-      transform: scale(1.12) rotate(-3deg);
-    }
-
-    .nav-icon {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
-    }
+    .nav-icon { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease; }
 
     .nav-item.active {
       color: var(--text-primary);
@@ -191,13 +174,8 @@
       box-shadow: 0 4px 20px -4px rgba(var(--accent-rgb), 0.2);
     }
 
-    .nav-item.active::before {
-      transform: translateY(-50%) scaleY(1);
-    }
-
-    .nav-item.active .nav-icon {
-      color: var(--accent-color);
-    }
+    .nav-item.active::before { transform: translateY(-50%) scaleY(1); }
+    .nav-item.active .nav-icon { color: var(--accent-color); }
 
     /* Accent Buttons & Badges */
     .btn-accent {
@@ -212,9 +190,7 @@
       transform: translateY(-1px);
       box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.45);
     }
-    .btn-accent:active {
-      transform: translateY(0);
-    }
+    .btn-accent:active { transform: translateY(0); }
 
     .badge-accent {
       background-color: rgba(var(--accent-rgb), 0.16);
@@ -222,21 +198,60 @@
       border: 1px solid rgba(var(--accent-rgb), 0.32);
     }
 
+    /* Pagination Bar Styling */
+    .pagination-bar {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 0.85rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .page-btn {
+      min-width: 2.2rem;
+      height: 2.2rem;
+      padding: 0 0.7rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .page-btn:hover:not(:disabled):not(.active) {
+      border-color: var(--accent-color);
+      background: rgba(var(--accent-rgb), 0.14);
+      transform: translateY(-1px);
+    }
+
+    .page-btn.active {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #090d16;
+      box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.35);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
     /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.25);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-color);
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
 
     /* Card hover lift */
     .catalog-card {
@@ -259,23 +274,17 @@
       width: 100%;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    [data-theme="light"] .form-input {
-      background-color: rgba(241, 245, 249, 0.85);
-    }
+    [data-theme="light"] .form-input { background-color: rgba(241, 245, 249, 0.85); }
     .form-input:focus {
       outline: none;
       border-color: var(--accent-color);
       box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
     }
 
-    /* Print Styles for QR Label & Loan Receipt */
+    /* Print Styles */
     @media print {
-      body * {
-        visibility: hidden !important;
-      }
-      #print-area, #print-area * {
-        visibility: visible !important;
-      }
+      body * { visibility: hidden !important; }
+      #print-area, #print-area * { visibility: visible !important; }
       #print-area {
         position: fixed !important;
         left: 0 !important;
@@ -314,7 +323,6 @@
         </button>
       </div>
 
-      <!-- Navigation Label -->
       <div class="text-[11px] font-bold uppercase tracking-widest text-muted px-3 mb-2">Menu Utama</div>
       
       <nav class="space-y-1.5" id="sidebar-nav">
@@ -380,16 +388,13 @@
     <header class="sticky top-0 z-30 glass-panel border-b border-theme px-3 py-2 sm:px-6 sm:py-3.5">
       <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-6">
         
-        <!-- Left: Hamburger (Mobile) + Logo + Library Name + Mobile Quote Toggle -->
         <div class="flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2.5 sm:gap-3">
             <button onclick="toggleMobileSidebar(true)" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl border border-theme hover:bg-white/10 transition">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
             
-            <div id="header-logo-container" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center overflow-hidden border border-theme shadow-md shrink-0" style="background: rgba(var(--accent-rgb), 0.16);">
-              <!-- Logo rendered dynamically -->
-            </div>
+            <div id="header-logo-container" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center overflow-hidden border border-theme shadow-md shrink-0" style="background: rgba(var(--accent-rgb), 0.16);"></div>
             
             <div>
               <h1 id="header-library-title" class="font-display text-2xl sm:text-3xl leading-none tracking-wider" style="color: var(--accent-color);">
@@ -412,7 +417,7 @@
         <div id="header-quote-box" class="hidden md:flex items-center gap-3 px-3.5 py-2 rounded-xl border border-theme bg-black/15 max-w-2xl">
           <i data-lucide="quote" class="w-5 h-5 shrink-0 opacity-80" style="color: var(--accent-color);"></i>
           <div class="flex-1 min-w-0">
-            <p id="pram-quote-text" class="text-xs italic leading-relaxed text-slate-200 dark:text-slate-200" style="color: var(--text-primary);">
+            <p id="pram-quote-text" class="text-xs italic leading-relaxed" style="color: var(--text-primary);">
               "Orang boleh pandai setinggi langit, tapi selama ia tidak menulis, ia akan hilang di dalam masyarakat dan dari sejarah. Menulis adalah bekerja untuk keabadian."
             </p>
             <p class="text-[10px] font-bold uppercase tracking-wider mt-0.5" style="color: var(--accent-color);">
@@ -498,7 +503,6 @@
 
         <!-- Top 10 Authors & Top 10 Publishers -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-          <!-- Top 10 Penulis -->
           <div class="glass-panel rounded-2xl p-4 sm:p-6">
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-2.5">
@@ -514,7 +518,6 @@
             <div id="top-authors-list" class="space-y-2.5"></div>
           </div>
 
-          <!-- Top 10 Publisher -->
           <div class="glass-panel rounded-2xl p-4 sm:p-6">
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-2.5">
@@ -546,7 +549,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h2 class="font-display text-3xl sm:text-4xl tracking-wide">KATALOG KOLEKSI BUKU</h2>
-            <p class="text-xs sm:text-sm text-muted">Kelola buku, pindai ISBN, ambil cover otomatis secara online, dan cetak label QR.</p>
+            <p class="text-xs sm:text-sm text-muted">Menampilkan 30 buku per halaman • Pindai ISBN, ambil cover online, dan cetak label QR.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="openScannerModal('isbn')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-theme glass-panel hover:border-amber-500/50 flex items-center gap-1.5 transition">
@@ -569,12 +572,12 @@
           <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
             <div class="relative flex-1">
               <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="book-search" oninput="renderBooks()" placeholder="Cari judul buku, penulis, penerbit, ISBN, atau kode..." class="form-input pl-9" />
+              <input type="text" id="book-search" oninput="onBookFilterChange()" placeholder="Cari judul buku, penulis, penerbit, ISBN, atau kode..." class="form-input pl-9" />
             </div>
-            <select id="book-filter-category" onchange="renderBooks()" class="form-input sm:w-44">
+            <select id="book-filter-category" onchange="onBookFilterChange()" class="form-input sm:w-44">
               <option value="ALL">Semua Kategori</option>
             </select>
-            <select id="book-filter-status" onchange="renderBooks()" class="form-input sm:w-40">
+            <select id="book-filter-status" onchange="onBookFilterChange()" class="form-input sm:w-40">
               <option value="ALL">Semua Status</option>
               <option value="AVAILABLE">Tersedia</option>
               <option value="BORROWED">Dipinjam</option>
@@ -606,8 +609,9 @@
           </div>
         </div>
 
-        <!-- Books Container -->
+        <!-- Books Container & Pagination -->
         <div id="books-container"></div>
+        <div id="books-pagination"></div>
       </section>
 
       <!-- ==================== 3. TAB RILISAN FISIK ==================== -->
@@ -615,7 +619,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h2 class="font-display text-3xl sm:text-4xl tracking-wide">RILISAN FISIK MUSIK</h2>
-            <p class="text-xs sm:text-sm text-muted">Arsip album CD, Kaset Pita, dan Piringan Hitam (Vinyl) lengkap dengan QR Code.</p>
+            <p class="text-xs sm:text-sm text-muted">Menampilkan 30 rilisan per halaman • Arsip album CD, Kaset Pita, dan Vinyl lengkap dengan QR Code.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-fetch-all-media-covers" onclick="fetchAllMissingMediaCovers()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-theme glass-panel hover:border-sky-500/50 flex items-center gap-1.5 transition">
@@ -632,7 +636,6 @@
         <!-- Format Pills + Filter + View Mode Toolbar -->
         <div class="glass-panel rounded-2xl p-3.5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <!-- Format Filter Pills -->
             <div class="flex flex-wrap items-center gap-1.5">
               <button onclick="setMediaFormatFilter('ALL')" data-format="ALL" class="media-format-pill px-3 py-1.5 rounded-xl text-xs font-bold transition">
                 Semua Format
@@ -676,9 +679,9 @@
           <div class="flex flex-col sm:flex-row gap-2.5">
             <div class="relative flex-1">
               <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="media-search" oninput="renderMedia()" placeholder="Cari album, musisi, produser, genre, atau kode..." class="form-input pl-9" />
+              <input type="text" id="media-search" oninput="onMediaFilterChange()" placeholder="Cari album, musisi, produser, genre, atau kode..." class="form-input pl-9" />
             </div>
-            <select id="media-filter-status" onchange="renderMedia()" class="form-input sm:w-44">
+            <select id="media-filter-status" onchange="onMediaFilterChange()" class="form-input sm:w-44">
               <option value="ALL">Semua Status</option>
               <option value="AVAILABLE">Tersedia</option>
               <option value="BORROWED">Dipinjam</option>
@@ -686,8 +689,9 @@
           </div>
         </div>
 
-        <!-- Media Container -->
+        <!-- Media Container & Pagination -->
         <div id="media-container"></div>
+        <div id="media-pagination"></div>
       </section>
 
       <!-- ==================== 4. TAB NILAI INVESTASI ==================== -->
@@ -697,7 +701,6 @@
           <p class="text-xs sm:text-sm text-muted">Akumulasi nilai pembelian seluruh koleksi Buku dan Rilisan Fisik di Erga Library.</p>
         </div>
 
-        <!-- Grand Total Banner -->
         <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-theme">
           <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full opacity-15 blur-2xl" style="background: var(--accent-color);"></div>
           <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -712,7 +715,6 @@
               <p id="inv-total-items-desc" class="text-xs sm:text-sm text-muted mt-2">Dihitung dari 0 total item koleksi</p>
             </div>
 
-            <!-- Proportion Bar -->
             <div class="lg:w-96 space-y-3 bg-black/20 p-4 rounded-2xl border border-theme">
               <div class="flex justify-between text-xs font-semibold">
                 <span>Proporsi Investasi</span>
@@ -730,7 +732,6 @@
           </div>
         </div>
 
-        <!-- Breakdown Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass-panel rounded-2xl p-5">
             <div class="flex items-center justify-between mb-2">
@@ -769,7 +770,6 @@
           </div>
         </div>
 
-        <!-- Highest Value Items -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="glass-panel rounded-2xl p-5">
             <h3 class="font-display text-2xl tracking-wide mb-3">BUKU BERNILAI INVESTASI TERTINGGI</h3>
@@ -795,10 +795,7 @@
           </button>
         </div>
 
-        <!-- Two Column: Form Peminjaman & Panel QR Pengembalian -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
-          <!-- Form Peminjaman Baru -->
           <div class="lg:col-span-2 glass-panel rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-theme pb-3">
               <div class="flex items-center gap-2">
@@ -847,7 +844,6 @@
             </form>
           </div>
 
-          <!-- Panel QR Code Pengembalian -->
           <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center gap-2 border-b border-theme pb-3 mb-3">
@@ -859,13 +855,11 @@
               </p>
             </div>
 
-            <!-- Station QR Code Display -->
             <div class="flex flex-col items-center justify-center p-3 rounded-2xl bg-white text-slate-900 mx-auto shadow-inner">
               <div id="return-station-qrcode"></div>
               <span class="text-[10px] font-extrabold tracking-widest mt-1.5 text-slate-700">ERGA RETURN STATION</span>
             </div>
 
-            <!-- Quick Return Input & Camera Scan -->
             <div class="space-y-2">
               <div class="flex gap-2">
                 <input type="text" id="quick-return-code" placeholder="Kode (misal: EL-BK-001)" class="form-input uppercase text-xs" />
@@ -881,7 +875,6 @@
           </div>
         </div>
 
-        <!-- Loan History & Active Loans List -->
         <div class="glass-panel rounded-2xl p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -909,7 +902,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Theme & Accent Color -->
           <div class="glass-panel rounded-2xl p-5 space-y-5">
             <h3 class="font-display text-2xl tracking-wide border-b border-theme pb-2.5">TEMA & WARNA AKSEN</h3>
             
@@ -963,7 +955,6 @@
             </div>
           </div>
 
-          <!-- Logo & Library Identity -->
           <div class="glass-panel rounded-2xl p-5 space-y-4">
             <h3 class="font-display text-2xl tracking-wide border-b border-theme pb-2.5">LOGO & IDENTITAS WEBSITE</h3>
             
@@ -994,7 +985,6 @@
           </div>
         </div>
 
-        <!-- Backup, Export, Import, Reset -->
         <div class="glass-panel rounded-2xl p-5 space-y-4">
           <h3 class="font-display text-2xl tracking-wide border-b border-theme pb-2.5">MANAJEMEN DATABASE (EXPORT / IMPORT)</h3>
           <div class="flex flex-wrap gap-3">
@@ -1032,8 +1022,8 @@
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <div class="p-3.5 rounded-2xl border border-theme bg-black/15">
-                <div class="font-bold text-xs uppercase mb-1" style="color: var(--accent-color);">Katalog Pintar & Online Fetch</div>
-                <p class="text-xs text-muted">Mendukung pemindaian ISBN kamera, pencarian metadata & sampul buku/album otomatis secara online, serta 5 mode tampilan.</p>
+                <div class="font-bold text-xs uppercase mb-1" style="color: var(--accent-color);">Katalog Pintar & Pagination 30 Item</div>
+                <p class="text-xs text-muted">Mendukung pemindaian ISBN kamera, pencarian metadata & sampul otomatis online, 5 mode tampilan, serta pembagian 30 item per halaman.</p>
               </div>
               <div class="p-3.5 rounded-2xl border border-theme bg-black/15">
                 <div class="font-bold text-xs uppercase mb-1" style="color: var(--accent-color);">QR Code Label & Sirkulasi</div>
@@ -1052,7 +1042,7 @@
               </a>
             </div>
             <span class="px-3 py-1.5 rounded-xl text-xs font-bold badge-accent self-start sm:self-center">
-              Versi 1.0 • Home Edition
+              Versi 1.1 • Home Edition
             </span>
           </div>
         </div>
@@ -1073,7 +1063,6 @@
         </button>
       </div>
 
-      <!-- Online Search / ISBN Lookup Bar -->
       <div class="p-3.5 rounded-2xl border border-theme bg-black/20 mb-4 space-y-2">
         <label class="block text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-color);">
           Pencarian Otomatis Online (ISBN / Judul Buku)
@@ -1167,7 +1156,6 @@
         </button>
       </div>
 
-      <!-- Online Album Search Bar (iTunes API) -->
       <div class="p-3.5 rounded-2xl border border-theme bg-black/20 mb-4 space-y-2">
         <label class="block text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-color);">
           Pencarian Album & Cover Online
@@ -1280,7 +1268,6 @@
       <div id="qr-reader" class="w-full rounded-2xl overflow-hidden bg-black border border-theme min-h-[240px]"></div>
       <p id="scanner-status-text" class="text-xs text-center text-muted">Arahkan kamera ke Barcode ISBN buku atau QR Code label Erga Library.</p>
 
-      <!-- Manual fallback inside scanner -->
       <div class="pt-2 border-t border-theme space-y-2">
         <label class="block text-[11px] font-bold text-muted uppercase">Atau Input Manual Kode / ISBN:</label>
         <div class="flex gap-2">
@@ -1301,9 +1288,7 @@
         </button>
       </div>
 
-      <div id="receipt-preview-box" class="bg-white text-slate-900 p-5 rounded-2xl text-xs space-y-3 font-mono shadow-lg">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="receipt-preview-box" class="bg-white text-slate-900 p-5 rounded-2xl text-xs space-y-3 font-mono shadow-lg"></div>
 
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeModal('modal-receipt')" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-theme hover:bg-white/10">Tutup</button>
@@ -1331,8 +1316,12 @@
   </div>
 
   <script>
-    // ==================== STATE & CONSTANTS ====================
+    // ==================== STATE & PAGINATION CONSTANTS ====================
     const STORAGE_KEY = 'erga_library_db_v1';
+    const ITEMS_PER_PAGE = 30;
+
+    let currentBookPage = 1;
+    let currentMediaPage = 1;
 
     const PRAM_QUOTES = [
       "Orang boleh pandai setinggi langit, tapi selama ia tidak menulis, ia akan hilang di dalam masyarakat dan dari sejarah. Menulis adalah bekerja untuk keabadian.",
@@ -1364,7 +1353,88 @@
       }
     };
 
-    // ==================== SEED DATABASE (22 BOOKS + ALL PHYSICAL RELEASES) ====================
+    // ==================== PAGINATION HELPER FUNCTIONS ====================
+    function paginateArray(items, page, perPage = ITEMS_PER_PAGE) {
+      const totalItems = items.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const startIndex = (safePage - 1) * perPage;
+      const endIndex = Math.min(startIndex + perPage, totalItems);
+      return {
+        pagedItems: items.slice(startIndex, endIndex),
+        totalItems,
+        totalPages,
+        safePage,
+        startIndex,
+        endIndex
+      };
+    }
+
+    function renderPaginationBar(containerId, totalItems, currentPage, itemLabel, onPageChange, scrollTargetId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (totalItems === 0) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      const safePage = Math.min(Math.max(1, currentPage), totalPages);
+      const startItem = (safePage - 1) * ITEMS_PER_PAGE + 1;
+      const endItem = Math.min(safePage * ITEMS_PER_PAGE, totalItems);
+
+      const pages = [];
+      if (totalPages <= 7) {
+        for (let i = 1; i <= totalPages; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        if (safePage > 3) pages.push('...');
+        const start = Math.max(2, safePage - 1);
+        const end = Math.min(totalPages - 1, safePage + 1);
+        for (let i = start; i <= end; i++) pages.push(i);
+        if (safePage < totalPages - 2) pages.push('...');
+        pages.push(totalPages);
+      }
+
+      const controlsHtml = totalPages > 1 ? `
+        <div class="flex items-center flex-wrap gap-1.5">
+          <button type="button" class="page-btn" ${safePage === 1 ? 'disabled' : ''} data-page="${safePage - 1}">
+            &laquo; Prev
+          </button>
+          ${pages.map(p => p === '...'
+            ? `<span class="px-1.5 text-xs text-muted">...</span>`
+            : `<button type="button" class="page-btn ${p === safePage ? 'active' : ''}" data-page="${p}">${p}</button>`
+          ).join('')}
+          <button type="button" class="page-btn" ${safePage === totalPages ? 'disabled' : ''} data-page="${safePage + 1}">
+            Next &raquo;
+          </button>
+        </div>
+      ` : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg badge-accent">Maks. 30 item/halaman</span>`;
+
+      container.innerHTML = `
+        <div class="pagination-bar">
+          <div class="text-xs text-muted">
+            Menampilkan <strong style="color: var(--text-primary);">${startItem}–${endItem}</strong> dari <strong style="color: var(--text-primary);">${totalItems}</strong> ${escapeHTML(itemLabel)}
+            <span class="ml-1">(Halaman <strong style="color: var(--accent-color);">${safePage}</strong> dari <strong>${totalPages}</strong>)</span>
+          </div>
+          ${controlsHtml}
+        </div>
+      `;
+
+      container.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetPage = Number(btn.getAttribute('data-page'));
+          onPageChange(targetPage);
+          if (scrollTargetId) {
+            const targetEl = document.getElementById(scrollTargetId);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // ==================== SEED DATABASE ====================
     function getInitialSeedData() {
       const books = [
         { title: "Gadis Pantai", author: "Pramoedya Ananta Toer", publisher: "Lentera Dipantara", year: 2003, pages: 270, category: "Sastra Indonesia", isbn: "9789799731203", price: 115000 },
@@ -1438,7 +1508,7 @@
         price: 1250000
       }];
 
-      // 15 GIGI Studio Albums (Kaset)
+      // 15 GIGI Studio Albums (Kaset) — Total 32 Physical Releases (30 on Page 1 + 2 on Page 2)
       const gigiAlbums = [
         { album: "Angan", year: 1994, producer: "GIGI", price: 95000 },
         { album: "Dunia", year: 1995, producer: "GIGI", price: 110000 },
@@ -1498,7 +1568,6 @@
           saveState();
         }
       } catch (e) {
-        console.error('Error loading storage:', e);
         const seed = getInitialSeedData();
         appState.books = seed.books;
         appState.media = seed.media;
@@ -1756,16 +1825,12 @@
       document.getElementById('dash-total-borrowed').textContent = totalBorrowed;
       document.getElementById('dash-total-available').textContent = totalAvailable;
 
-      // Top 10 Authors
       const authorMap = {};
       appState.books.forEach(b => {
         const a = (b.author || 'Anonim').trim();
         authorMap[a] = (authorMap[a] || 0) + 1;
       });
-      const topAuthors = Object.entries(authorMap)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 10);
-
+      const topAuthors = Object.entries(authorMap).sort((a, b) => b[1] - a[1]).slice(0, 10);
       const maxAuthorCount = topAuthors[0]?.[1] || 1;
       document.getElementById('top-authors-list').innerHTML = topAuthors.length
         ? topAuthors.map(([name, count], idx) => `
@@ -1784,16 +1849,12 @@
         `).join('')
         : `<p class="text-xs text-muted">Belum ada data penulis.</p>`;
 
-      // Top 10 Publishers
       const pubMap = {};
       appState.books.forEach(b => {
         const p = (b.publisher || 'Tidak Diketahui').trim();
         pubMap[p] = (pubMap[p] || 0) + 1;
       });
-      const topPublishers = Object.entries(pubMap)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 10);
-
+      const topPublishers = Object.entries(pubMap).sort((a, b) => b[1] - a[1]).slice(0, 10);
       const maxPubCount = topPublishers[0]?.[1] || 1;
       document.getElementById('top-publishers-list').innerHTML = topPublishers.length
         ? topPublishers.map(([name, count], idx) => `
@@ -1812,7 +1873,6 @@
         `).join('')
         : `<p class="text-xs text-muted">Belum ada data penerbit.</p>`;
 
-      // Recent Items (6 latest)
       const combined = [
         ...appState.books.map(b => ({ ...b, itemType: 'BOOK', displayTitle: b.title, displaySub: b.author })),
         ...appState.media.map(m => ({ ...m, itemType: 'MEDIA', displayTitle: m.album, displaySub: `${m.artist} (${m.format})` }))
@@ -1839,7 +1899,12 @@
       }).join('');
     }
 
-    // ==================== BOOKS CATALOG & 5 VIEW MODES ====================
+    // ==================== BOOKS CATALOG (30 ITEMS PER PAGE) ====================
+    function onBookFilterChange() {
+      currentBookPage = 1;
+      renderBooks();
+    }
+
     function setViewMode(section, mode) {
       if (section === 'books') {
         appState.settings.bookView = mode;
@@ -1894,15 +1959,23 @@
         return matchQuery && matchCat && matchStatus;
       });
 
+      // Slice strict 30 items per page
+      const { pagedItems, totalItems, safePage } = paginateArray(filtered, currentBookPage, ITEMS_PER_PAGE);
+      currentBookPage = safePage;
+
       const container = document.getElementById('books-container');
+      const paginationEl = document.getElementById('books-pagination');
+
       if (!filtered.length) {
+        container.className = '';
         container.innerHTML = `<div class="glass-panel rounded-2xl p-10 text-center text-muted text-sm">Tidak ada buku yang sesuai dengan filter pencarian.</div>`;
+        paginationEl.innerHTML = '';
         return;
       }
 
       if (mode === 'thumbnail') {
         container.className = 'grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2.5';
-        container.innerHTML = filtered.map(b => {
+        container.innerHTML = pagedItems.map(b => {
           const cover = b.cover || generateBookFallbackCover(b.title, b.author);
           return `
             <div onclick="openQRModal('BOOK', '${b.id}')" class="glass-panel rounded-xl p-1.5 cursor-pointer catalog-card group relative" title="${escapeHTML(b.title)} — ${escapeHTML(b.author)}">
@@ -1916,7 +1989,7 @@
         }).join('');
       } else if (mode === 'small') {
         container.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5';
-        container.innerHTML = filtered.map(b => {
+        container.innerHTML = pagedItems.map(b => {
           const cover = b.cover || generateBookFallbackCover(b.title, b.author);
           return `
             <div class="glass-panel rounded-2xl p-3 flex flex-col justify-between catalog-card">
@@ -1944,7 +2017,7 @@
         }).join('');
       } else if (mode === 'large') {
         container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
-        container.innerHTML = filtered.map(b => {
+        container.innerHTML = pagedItems.map(b => {
           const cover = b.cover || generateBookFallbackCover(b.title, b.author);
           return `
             <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between catalog-card">
@@ -1995,7 +2068,7 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/60">
-                ${filtered.map(b => `
+                ${pagedItems.map(b => `
                   <tr class="hover:bg-white/5 transition">
                     <td class="p-3 font-bold whitespace-nowrap">${escapeHTML(b.code)}</td>
                     <td class="p-3 font-bold">${escapeHTML(b.title)}</td>
@@ -2021,7 +2094,7 @@
         `;
       } else if (mode === 'detail') {
         container.className = 'space-y-3.5';
-        container.innerHTML = filtered.map(b => {
+        container.innerHTML = pagedItems.map(b => {
           const cover = b.cover || generateBookFallbackCover(b.title, b.author);
           return `
             <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center catalog-card">
@@ -2037,7 +2110,7 @@
                 <h4 class="text-lg font-bold">${escapeHTML(b.title)}</h4>
                 <p class="text-xs font-semibold" style="color: var(--accent-color);">Penulis: ${escapeHTML(b.author)}</p>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs text-muted">
-                  <div>Penerbit: <strong class="text-slate-200 dark:text-slate-200" style="color: var(--text-primary);">${escapeHTML(b.publisher)}</strong></div>
+                  <div>Penerbit: <strong style="color: var(--text-primary);">${escapeHTML(b.publisher)}</strong></div>
                   <div>Tahun: <strong style="color: var(--text-primary);">${escapeHTML(b.year || '-')}</strong></div>
                   <div>Halaman: <strong style="color: var(--text-primary);">${escapeHTML(b.pages || '-')} hlm</strong></div>
                   <div>Harga Beli: <strong style="color: var(--accent-color);">${formatRupiah(b.price)}</strong></div>
@@ -2059,12 +2132,23 @@
         }).join('');
       }
 
+      renderPaginationBar('books-pagination', totalItems, currentBookPage, 'buku', (newPage) => {
+        currentBookPage = newPage;
+        renderBooks();
+      }, 'tab-books');
+
       lucide.createIcons();
     }
 
-    // ==================== PHYSICAL MEDIA CATALOG & 5 VIEW MODES ====================
+    // ==================== PHYSICAL MEDIA CATALOG (30 ITEMS PER PAGE) ====================
+    function onMediaFilterChange() {
+      currentMediaPage = 1;
+      renderMedia();
+    }
+
     function setMediaFormatFilter(fmt) {
       appState.settings.mediaFormatFilter = fmt;
+      currentMediaPage = 1;
       saveState();
       renderMedia();
     }
@@ -2099,9 +2183,17 @@
         return matchFormat && matchStatus && matchQuery;
       });
 
+      // Slice strict 30 items per page
+      const { pagedItems, totalItems, safePage } = paginateArray(filtered, currentMediaPage, ITEMS_PER_PAGE);
+      currentMediaPage = safePage;
+
       const container = document.getElementById('media-container');
+      const paginationEl = document.getElementById('media-pagination');
+
       if (!filtered.length) {
+        container.className = '';
         container.innerHTML = `<div class="glass-panel rounded-2xl p-10 text-center text-muted text-sm">Tidak ada rilisan fisik yang sesuai dengan filter.</div>`;
+        paginationEl.innerHTML = '';
         return;
       }
 
@@ -2113,7 +2205,7 @@
 
       if (mode === 'thumbnail') {
         container.className = 'grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2.5';
-        container.innerHTML = filtered.map(m => {
+        container.innerHTML = pagedItems.map(m => {
           const cover = m.cover || generateMediaFallbackCover(m.album, m.artist, m.format);
           return `
             <div onclick="openQRModal('MEDIA', '${m.id}')" class="glass-panel rounded-xl p-1.5 cursor-pointer catalog-card group" title="${escapeHTML(m.album)} — ${escapeHTML(m.artist)} (${m.format})">
@@ -2127,7 +2219,7 @@
         }).join('');
       } else if (mode === 'small') {
         container.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5';
-        container.innerHTML = filtered.map(m => {
+        container.innerHTML = pagedItems.map(m => {
           const cover = m.cover || generateMediaFallbackCover(m.album, m.artist, m.format);
           return `
             <div class="glass-panel rounded-2xl p-3 flex flex-col justify-between catalog-card">
@@ -2153,7 +2245,7 @@
         }).join('');
       } else if (mode === 'large') {
         container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
-        container.innerHTML = filtered.map(m => {
+        container.innerHTML = pagedItems.map(m => {
           const cover = m.cover || generateMediaFallbackCover(m.album, m.artist, m.format);
           return `
             <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between catalog-card">
@@ -2205,7 +2297,7 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-800/60">
-                ${filtered.map(m => `
+                ${pagedItems.map(m => `
                   <tr class="hover:bg-white/5 transition">
                     <td class="p-3 font-bold whitespace-nowrap">${escapeHTML(m.code)}</td>
                     <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ${fmtBadgeClass(m.format)}">${escapeHTML(m.format)}</span></td>
@@ -2231,7 +2323,7 @@
         `;
       } else if (mode === 'detail') {
         container.className = 'space-y-3.5';
-        container.innerHTML = filtered.map(m => {
+        container.innerHTML = pagedItems.map(m => {
           const cover = m.cover || generateMediaFallbackCover(m.album, m.artist, m.format);
           return `
             <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center catalog-card">
@@ -2268,6 +2360,11 @@
           `;
         }).join('');
       }
+
+      renderPaginationBar('media-pagination', totalItems, currentMediaPage, 'rilisan fisik', (newPage) => {
+        currentMediaPage = newPage;
+        renderMedia();
+      }, 'tab-media');
 
       lucide.createIcons();
     }
@@ -2307,7 +2404,6 @@
       document.getElementById('inv-vinyl-total').textContent = formatRupiah(vinylTotal);
       document.getElementById('inv-vinyl-count').textContent = `${vinylItems.length} Piringan Hitam`;
 
-      // Top 5 Highest Value Books
       const topBooks = [...appState.books].sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0)).slice(0, 5);
       document.getElementById('inv-top-books').innerHTML = topBooks.map((b, i) => `
         <div class="flex items-center justify-between p-2.5 rounded-xl bg-black/15 border border-theme text-xs">
@@ -2320,7 +2416,6 @@
         </div>
       `).join('');
 
-      // Top 5 Highest Value Media
       const topMedia = [...appState.media].sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0)).slice(0, 5);
       document.getElementById('inv-top-media').innerHTML = topMedia.map((m, i) => `
         <div class="flex items-center justify-between p-2.5 rounded-xl bg-black/15 border border-theme text-xs">
@@ -2395,6 +2490,7 @@
           borrowerId: null,
           createdAt: Date.now()
         });
+        currentBookPage = 1;
         showToast('Buku baru ditambahkan ke Erga Library!', 'success');
       }
 
@@ -2438,7 +2534,7 @@
         const data = await resp.json();
 
         if (data.items && data.items.length > 0) {
-          resBox.innerHTML = data.items.map((item, idx) => {
+          resBox.innerHTML = data.items.map(item => {
             const info = item.volumeInfo || {};
             const title = info.title || 'Tanpa Judul';
             const authors = (info.authors || ['Penulis Tidak Diketahui']).join(', ');
@@ -2512,9 +2608,7 @@
         const resp = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${q}&maxResults=1`);
         const data = await resp.json();
         let thumb = data.items?.[0]?.volumeInfo?.imageLinks?.thumbnail || data.items?.[0]?.volumeInfo?.imageLinks?.smallThumbnail;
-        if (thumb) {
-          return thumb.replace('http://', 'https://');
-        }
+        if (thumb) return thumb.replace('http://', 'https://');
         if (book.isbn) {
           return `https://covers.openlibrary.org/b/isbn/${book.isbn.replace(/[^0-9Xx]/g, '')}-L.jpg?default=false`;
         }
@@ -2609,6 +2703,7 @@
           borrowerId: null,
           createdAt: Date.now()
         });
+        currentMediaPage = 1;
         showToast('Rilisan fisik baru berhasil ditambahkan!', 'success');
       }
 
@@ -2750,7 +2845,6 @@
 
     // ==================== LOANS, QR RETURN & RECEIPT ====================
     function renderLoans() {
-      // Populate Select Dropdown for Available Items
       const select = document.getElementById('loan-item-select');
       const availBooks = appState.books.filter(b => b.status === 'AVAILABLE');
       const availMedia = appState.media.filter(m => m.status === 'AVAILABLE');
@@ -2763,7 +2857,6 @@
         availMedia.map(m => `<option value="MEDIA:${m.id}">[${m.code}] (${m.format}) ${escapeHTML(m.album)} — ${escapeHTML(m.artist)}</option>`).join('') +
         `</optgroup>`;
 
-      // Default dates
       const today = new Date().toISOString().split('T')[0];
       const nextWeek = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
       const dateInput = document.getElementById('loan-date');
@@ -2771,7 +2864,6 @@
       if (!dateInput.value) dateInput.value = today;
       if (!dueInput.value) dueInput.value = nextWeek;
 
-      // Render Return Station QR Code
       const stationQrBox = document.getElementById('return-station-qrcode');
       stationQrBox.innerHTML = '';
       new QRCode(stationQrBox, {
@@ -2782,7 +2874,6 @@
         colorLight: '#ffffff'
       });
 
-      // Render Loans History
       const statusFilter = document.getElementById('loan-filter-status').value;
       const filteredLoans = appState.loans.filter(l => statusFilter === 'ALL' || l.status === statusFilter);
       const listContainer = document.getElementById('loans-list-container');
@@ -2949,7 +3040,7 @@
     function openQRModal(type, id) {
       const item = type === 'BOOK'
         ? appState.books.find(b => b.id === id)
-        : appState.media.find(m => m.id === id);
+        : appState.media.find(b => b.id === id);
       if (!item) return;
 
       currentQRItem = {
@@ -3053,9 +3144,7 @@
         html5QrScanner.start(
           { facingMode: "environment" },
           { fps: 10, qrbox: { width: 220, height: 220 } },
-          (decodedText) => {
-            handleScannedResult(decodedText);
-          },
+          (decodedText) => { handleScannedResult(decodedText); },
           () => {}
         ).catch(() => {
           document.getElementById('scanner-status-text').textContent = 'Kamera tidak tersedia atau izin ditolak. Gunakan input manual di bawah.';
@@ -3070,9 +3159,7 @@
         html5QrScanner.stop().then(() => {
           html5QrScanner.clear();
           html5QrScanner = null;
-        }).catch(() => {
-          html5QrScanner = null;
-        });
+        }).catch(() => { html5QrScanner = null; });
       }
       closeModal('modal-scanner');
     }
@@ -3158,6 +3245,8 @@
             loans: imported.loans || [],
             settings: { ...appState.settings, ...(imported.settings || {}) }
           };
+          currentBookPage = 1;
+          currentMediaPage = 1;
           saveState();
           applyTheme(appState.settings.theme, false);
           applyAccentColor(appState.settings.accent, false);
@@ -3175,9 +3264,11 @@
     function confirmResetDatabase() {
       openConfirmDialog(
         'RESET DATABASE AWAL',
-        'Semua perubahan akan dihapus dan dikembalikan ke 22 buku serta rilisan fisik awal (Dream Theater, Guruh Gipsy, GIGI). Lanjutkan?',
+        'Semua perubahan akan dihapus dan dikembalikan ke 22 buku serta 32 rilisan fisik awal (Dream Theater, Guruh Gipsy, GIGI). Lanjutkan?',
         () => {
           localStorage.removeItem(STORAGE_KEY);
+          currentBookPage = 1;
+          currentMediaPage = 1;
           loadState();
           renderAllViews();
           showToast('Database berhasil direset ke data awal!', 'success');
@@ -3236,5 +3327,6 @@
     });
   }
 </script>
+
 </body>
 </html>
