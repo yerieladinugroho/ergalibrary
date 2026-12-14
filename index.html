@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" class="dark">
-<head>
+<head><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Erga Library — Home Library & Physical Release Catalog</title>
@@ -3228,5 +3229,12 @@
       lucide.createIcons();
     });
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
 </body>
 </html>
